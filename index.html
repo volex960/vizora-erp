@@ -379,6 +379,7 @@ function ic(name, size){
 const $ = s => document.querySelector(s);
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n => (Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:0, maximumFractionDigits:2});
+const ltr = t => '\u2066' + String(t==null?'':t) + '\u2069';
 const money = n => '\u2066' + fmt(n) + ' ج.م' + '\u2069';
 const uid = p => p + '-' + Math.random().toString(36).slice(2,8);
 const todayISO = () => { const d=new Date(); return d.toISOString().slice(0,10); };
@@ -1319,7 +1320,7 @@ function viewInvoice(id){
     <div class="card" style="margin:14px 0;box-shadow:none">
       <div class="card-b" style="padding:12px 14px">
         <div class="small muted">العميل</div><b>${esc(c?.name||'—')}</b>
-        <div class="small muted">${esc(c?.phone||'')} · ${esc(c?.address||'')}</div>
+        <div class="small muted">${ltr(esc(c?.phone||''))} · ${esc(c?.address||'')}</div>
       </div>
     </div>
     <table class="line-table">
@@ -1378,7 +1379,7 @@ function printInvoice(id){
         <div>
           <h1>${esc(s.company)}</h1>
           <div class="small">${esc(s.address)}</div>
-          <div class="small">ت: ${esc(s.phone)} · ${esc(s.phone2||'')}</div>
+          <div class="small">ت: ${ltr(esc(s.phone))} · ${ltr(esc(s.phone2||''))}</div>
           <div class="small">الرقم الضريبي: ${esc(s.taxNo)}</div>
         </div>
         <div class="meta">
